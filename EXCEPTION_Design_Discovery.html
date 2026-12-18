@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXCEPTION | Design Discovery</title>
+<style>
+:root{--ink:#171717;--gold:#b89a62;--paper:#f5f2ec;--muted:#77736d;--line:#e4dfd5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:#171717;color:#fff;padding:18px clamp(18px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-size:25px;letter-spacing:5px;font-weight:700}.brand small{display:block;letter-spacing:2px;font-size:9px;color:#c7b48e;margin-top:5px}
+.topnote{font-size:12px;color:#c9c4ba}
+.wrap{max-width:1180px;margin:auto;padding:34px 22px 70px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-bottom:30px}
+.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.3;margin:0 0 12px}.hero p{color:#6e6a64;line-height:1.9;margin:0}
+.heroimg{height:245px;border-radius:18px;background:linear-gradient(0deg,#0008,#0000),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90') center/cover;position:relative;overflow:hidden}
+.heroimg span{position:absolute;bottom:18px;right:20px;color:#fff;font-size:12px;letter-spacing:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0;box-shadow:0 8px 30px #211b1008}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}.sectionhead h2{margin:5px 0 0;font-size:22px}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.choice{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;position:relative;transition:.2s}
+.choice:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00000012}.choice.selected{border:2px solid var(--gold);box-shadow:0 0 0 3px #b89a621c}
+.choice img{width:100%;height:150px;object-fit:cover;display:block;background:#ddd}.style-desc{font-size:12px;line-height:1.8;color:#625d55;margin:9px 0 12px}.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}.gallery img{height:62px;border-radius:6px;cursor:zoom-in}.gallery figure{margin:0;position:relative}.gallery .fav{position:absolute;bottom:4px;left:4px;width:22px;height:22px;border:0;border-radius:50%;background:#fff;color:#777;font-size:13px;padding:0}.gallery .fav.active{background:var(--gold);color:#fff}.gallery-note{font-size:10px;color:#8b857b;margin-top:7px}.lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:99;align-items:center;justify-content:center;padding:20px}.lightbox.open{display:flex}.lightbox img{max-width:min(94vw,1100px);max-height:84vh;object-fit:contain;border-radius:8px}.lightbox button{position:absolute;top:18px;left:18px;border:0;border-radius:50%;width:42px;height:42px;background:#fff;font-size:24px}.lightbox .lb-caption{position:absolute;bottom:18px;color:#fff;font-size:13px}.choicebody{padding:12px}.choicebody strong{display:block;font-size:15px}.choicebody small{color:var(--muted);font-size:11px;display:block;margin-top:5px}
+.tick{position:absolute;top:10px;left:10px;background:#fff;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;color:transparent;border:1px solid #ddd;font-weight:bold}.selected .tick{background:var(--gold);color:#fff;border-color:var(--gold)}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{display:block;font-size:12px;color:#5f5a52;margin-bottom:7px}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:95px;resize:vertical}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:52px;height:52px;border-radius:50%;border:3px solid #fff;outline:1px solid #ddd;cursor:pointer}.swatch.active{outline:3px solid var(--gold)}
+.roomgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.room{border:1px solid var(--line);padding:15px;border-radius:12px}.room h3{font-size:15px;margin:0 0 12px}.room select{margin-bottom:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;margin-top:20px}.btn{border:0;border-radius:9px;padding:13px 20px;font-weight:bold}.primary{background:#171717;color:#fff}.secondary{background:#eee9df;color:#29251f}.gold{background:var(--gold);color:#fff}
+.footer{font-size:11px;color:#888;text-align:center;margin-top:25px}
+.progress{height:5px;background:#e8e3d9;border-radius:10px;overflow:hidden;margin-top:18px}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:.25s}
+#status{font-size:12px;color:#6b654f;margin-top:10px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.heroimg{height:190px}.grid{grid-template-columns:repeat(2,1fr)}.roomgrid,.formgrid{grid-template-columns:1fr}.panel{padding:17px}.topnote{display:none}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:9px}.choice img{height:112px}.choicebody{padding:9px}.choicebody strong{font-size:13px}.gallery{grid-template-columns:repeat(3,1fr)}.gallery img{height:58px}}
+@media print{body{background:#fff}.top{background:#171717!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:12px;max-width:none}.heroimg{height:160px}.panel{box-shadow:none;break-inside:avoid}.actions,.progress,.hint{display:none!important}.gallery .fav{display:none!important}.style-desc{color:#333}.choice{break-inside:avoid}.choice img{height:100px}.footer{margin-top:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">EXCEPTION<small>INTERIOR DESIGN • FINISHING</small></div><div class="topnote">DESIGN DISCOVERY / CLIENT PROFILE</div></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">LET'S DESIGN YOUR SPACE</div><h1>خلّي ذوقك<br>يرسم شكل بيتك.</h1><p>اختار الستايل والخامات والألوان اللي بتعبّر عنك. هنستخدم اختياراتك كمرجع لتجهيز تصور التصميم ومناقشة تفاصيل التشطيب.</p><div class="progress"><span id="progress"></span></div></div>
+ <div class="heroimg"><span>YOUR HOME • YOUR SIGNATURE</span></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><div class="eyebrow">01 / CLIENT DETAILS</div><h2>بيانات العميل والمشروع</h2></div><div class="hint">البيانات دي هتظهر في التقرير</div></div>
+ <div class="formgrid">
+  <div><label>اسم العميل</label><input id="client" placeholder="اكتب اسم العميل"></div>
+  <div><label>رقم الموبايل</label><input id="phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+  <div><label>عنوان المشروع / المنطقة</label><input id="project" placeholder="المنطقة أو اسم الكمبوند"></div>
+  <div><label>مساحة الوحدة (م²) - اختياري</label><input id="area" type="number" min="0" placeholder="مثلاً 150"></div>
+ </div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><div class="eyebrow">02 / INTERIOR STYLE</div><h2>اختار الطراز الأقرب لذوقك</h2></div><div class="hint">تقدر تختار أكتر من ستايل</div></div>
+ <div class="grid" id="styles"></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><div class="eyebrow">03 / COLOR DIRECTION</div><h2>اتجاه الألوان المفضل</h2></div><div class="hint">اختار لوحة ألوان واحدة أو أكتر</div></div>
+ <div class="grid" id="palettes"></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><div class="eyebrow">04 / MATERIAL MOOD</div><h2>الخامات والتفاصيل</h2></div></div>
+ <div class="grid" id="materials"></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><div class="eyebrow">05 / ROOM BY ROOM</div><h2>تفضيلات كل مساحة</h2></div><div class="hint">اختيارات مبدئية قابلة للتعديل</div></div>
+ <div class="roomgrid" id="rooms"></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><div class="eyebrow">06 / REFERENCES & NOTES</div><h2>ملاحظات وصور مرجعية</h2></div></div>
+ <label>إيه أهم حاجة تحب تكون موجودة في بيتك؟</label><textarea id="notes" placeholder="مثلاً: تخزين كتير، ألوان هادية، إضاءة مخفية، مكتبة تلفزيون مميزة..."></textarea>
+ <div style="height:13px"></div><label>روابط صور أو تصميمات عجبتك (اختياري)</label><textarea id="refs" placeholder="الصق روابط Pinterest أو Instagram أو أي صور مرجعية..."></textarea>
+ <div class="actions"><button class="btn primary" onclick="makeReport()">إنشاء تقرير العميل PDF</button><button class="btn secondary" onclick="downloadData()">حفظ نسخة بيانات JSON</button><button class="btn secondary" onclick="resetAll()">مسح الاختيارات</button></div>
+ <div id="status">التقرير بيتجهز من اختيارات العميل الحالية. عند الطباعة اختار Save as PDF.</div>
+</section>
+<div class="footer">EXCEPTION • DESIGN DISCOVERY • صور مرجعية من Unsplash عبر CDN • راجع ترخيص كل صورة قبل إعادة استخدامها في مواد تسويقية مطبوعة.</div>
+</main>
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)"><button aria-label="إغلاق" onclick="closeLightbox(event)">×</button><img id="lightboxImg" alt="صورة التصميم"><div class="lb-caption" id="lightboxCaption"></div></div>
+<script>
+const data={
+ styles:[
+ {id:'Modern',name:'مودرن',en:'Modern',tag:'خطوط نظيفة وأثاث عملي',desc:'بيعتمد على الخطوط المستقيمة والأشكال الواضحة، ألوان متوازنة، أثاث عملي وإضاءة مدمجة. الفرق عن المينيمال إنه يسمح بتفاصيل وقطع ديكور أكتر طالما التصميم معاصر ومنظم.',images:['photo-1600210492486-724fe5c67fb0','photo-1600607687939-ce8a6c25118c','photo-1600607687644-c7171b42498f','photo-1600566753190-17f0baa2a6c3','photo-1600566753086-00f18fb6b3ea']},
+ {id:'Classic',name:'كلاسيك',en:'Classic',tag:'فخامة وتفاصيل زخرفية',desc:'بيتميز بالتماثل والكرانيش والبانوهات والحليات والأثاث الغني بالتفاصيل. مقارنة بالنيو كلاسيك، الكلاسيك أكثر زخرفة ورسمية وبيحتاج عناية أكبر بالتفاصيل.',images:['photo-1600607687939-ce8a6c25118c','photo-1600607687920-4e2a09cf159d','photo-1600607687644-c7171b42498f','photo-1600210491369-e753d80a41f3','photo-1600210492486-724fe5c67fb0']},
+ {id:'Neoclassic',name:'نيو كلاسيك',en:'Neoclassic',tag:'أناقة الكلاسيك ببساطة معاصرة',desc:'بيجمع البانوهات والحليات الكلاسيكية مع ألوان هادية وخطوط أبسط. هو حل وسط بين الكلاسيك والمودرن: فخم لكن أقل ازدحامًا وزخرفة.',images:['photo-1600607687644-c7171b42498f','photo-1600607687939-ce8a6c25118c','photo-1600210492486-724fe5c67fb0','photo-1600566753086-00f18fb6b3ea','photo-1600607687920-4e2a09cf159d']},
+ {id:'Boho',name:'بوهو',en:'Boho',tag:'طبيعي ودافئ وشخصي',desc:'بيعتمد على الروطان والخشب والكتان والنباتات والنقوش والطبقات المتنوعة. عكس المودرن المنظم، البوهو أكثر عفوية وخلطًا للخامات والألوان، مع إحساس مريح وفني.',images:['photo-1600566753190-17f0baa2a6c3','photo-1600210491369-e753d80a41f3','photo-1600566753086-00f18fb6b3ea','photo-1600210492486-724fe5c67fb0','photo-1600607687920-4e2a09cf159d']},
+ {id:'Scandinavian',name:'اسكندنافي',en:'Scandinavian',tag:'نور وبساطة وراحة',desc:'مساحات مضيئة، ألوان فاتحة، خشب طبيعي وأثاث مريح قليل التفاصيل. مقارنة بالياباندي، الاسكندنافي غالبًا أكثر إشراقًا ودفئًا وقد يستخدم ألوانًا ولمسات مرحة أكثر.',images:['photo-1600566753086-00f18fb6b3ea','photo-1600210492486-724fe5c67fb0','photo-1600566753190-17f0baa2a6c3','photo-1600210491369-e753d80a41f3','photo-1600607687939-ce8a6c25118c']},
+ {id:'Japandi',name:'ياباندي',en:'Japandi',tag:'هدوء ياباني ودفء اسكندنافي',desc:'مزيج من البساطة اليابانية والدفء الاسكندنافي. ألوان ترابية هادئة، خشب طبيعي، أثاث منخفض ومساحات خالية. أكثر هدوءًا وتقشفًا بصريًا من الاسكندنافي التقليدي.',images:['photo-1600607687920-4e2a09cf159d','photo-1600566753086-00f18fb6b3ea','photo-1600210491369-e753d80a41f3','photo-1600607687939-ce8a6c25118c','photo-1600566753190-17f0baa2a6c3']},
+ {id:'Industrial',name:'اندستريال',en:'Industrial',tag:'طابع حضري وخامات مكشوفة',desc:'مستوحى من المصانع واللوفت: معدن أسود، خرسانة أو طوب ظاهر، أخشاب قوية وتفاصيل مكشوفة. يختلف عن المودرن في إظهار الخامة والإنشاء بدل إخفائها وتنعيمها.',images:['photo-1600607687644-c7171b42498f','photo-1600210492486-724fe5c67fb0','photo-1600607687920-4e2a09cf159d','photo-1600566753190-17f0baa2a6c3','photo-1600210491369-e753d80a41f3']},
+ {id:'Minimal',name:'مينيمال',en:'Minimal',tag:'أقل عناصر وأعلى وضوح',desc:'بيعتمد على تقليل العناصر للضروري فقط، ألوان محدودة، أسطح هادئة وتخزين مخفي. مش مجرد أثاث قليل؛ كل عنصر له وظيفة واضحة، والفراغ جزء أساسي من التصميم.',images:['photo-1600210492486-724fe5c67fb0','photo-1600566753086-00f18fb6b3ea','photo-1600607687920-4e2a09cf159d','photo-1600607687939-ce8a6c25118c','photo-1600210491369-e753d80a41f3']},
+ {id:'Mediterranean',name:'متوسطي',en:'Mediterranean',tag:'دفء وألوان مستوحاة من الطبيعة',desc:'مستوحى من بيوت البحر المتوسط: أبيض ورملي وطيني، أقواس، حجر، خشب وأقمشة طبيعية. أكثر عضوية ودفئًا من المودرن، وبيستفيد من الملامس والأشكال المعمارية.',images:['photo-1600210491369-e753d80a41f3','photo-1600566753190-17f0baa2a6c3','photo-1600566753086-00f18fb6b3ea','photo-1600210492486-724fe5c67fb0','photo-1600607687939-ce8a6c25118c']}
+ ],
+ palettes:[
+ ['Warm Neutral','بيج ودرجات دافئة','linear-gradient(135deg,#e7d9c4 0 25%,#b89b79 25% 50%,#f2eee6 50% 75%,#88745e 75%)'],['Monochrome','أبيض ورمادي وأسود','linear-gradient(135deg,#f5f5f2 0 25%,#b7b7b3 25% 50%,#555 50% 75%,#171717 75%)'],['Earthy','ترابي وزيتوني','linear-gradient(135deg,#b7a58a 0 25%,#7b8061 25% 50%,#c77f5b 50% 75%,#e8ddc8 75%)'],['Cool Modern','رمادي وأزرق هادي','linear-gradient(135deg,#d8dfe0 0 25%,#899da5 25% 50%,#43545d 50% 75%,#f1f2ef 75%)'],['Dark Luxury','درجات غامقة وفخمة','linear-gradient(135deg,#252525 0 25%,#6d5847 25% 50%,#b79b68 50% 75%,#413c37 75%)'],['Soft Pastel','باستيل هادي','linear-gradient(135deg,#e6d8d1 0 25%,#c4d0c4 25% 50%,#e8dfc8 50% 75%,#c9c1d2 75%)']],
+ materials:[['Natural Wood','خشب طبيعي / قشرة','photo-1600607687939-ce8a6c25118c'],['Marble & Stone','رخام / بورسلين رخامي','photo-1600566753086-00f18fb6b3ea'],['Metal Details','معدن أسود / ذهبي','photo-1600607687920-4e2a09cf159d'],['Glass & Mirrors','زجاج / مرايا','photo-1600210492486-724fe5c67fb0'],['Textured Walls','دهانات وملامس حائط','photo-1600566753190-17f0baa2a6c3'],['Natural Fabrics','كتان / قطن / خامات طبيعية','photo-1600210491369-e753d80a41f3']],rooms:['الريسبشن والمعيشة','غرفة النوم الرئيسية','غرف الأطفال','المطبخ','الحمام الرئيسي','المدخل والممرات']
+};
+const selected={styles:[],palettes:[],materials:[],styleImages:{}};
+function photo(id){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=88`}
+function renderCards(id,items,type){document.getElementById(id).innerHTML=items.map((x,i)=>{if(type==='styles'){let lead=photo(x.images[0]);let gallery=x.images.map((im,j)=>`<figure><img src="${photo(im)}" alt="${x.name} - صورة ${j+1}" loading="lazy" onclick="openLightbox('${photo(im)}','${x.name} - مرجع ${j+1}')"><button class="fav" title="اختيار الصورة المفضلة" onclick="toggleStyleImage(event,'${x.id}',${j})">♡</button></figure>`).join('');return `<div class="choice" data-type="styles" data-value="${x.id}" onclick="toggle(this)"><div class="tick">✓</div><img src="${lead}" alt="${x.name}" loading="lazy" onclick="openLightbox('${lead}','${x.name}')"><div class="choicebody"><strong>${x.name} <small style="display:inline;color:#999">${x.en}</small></strong><small>${x.tag}</small><p class="style-desc">${x.desc}</p><div class="gallery">${gallery}</div><div class="gallery-note">اضغط على الصورة لتكبيرها، وعلى القلب لاختيار صورك المفضلة.</div></div></div>`}let title=x[1],sub=x[2],visual=type==='palettes'?`<div style="height:112px;background:${x[2]}"></div>`:`<img src="${photo(x[2])}" alt="${title}" loading="lazy">`;return `<div class="choice" data-type="${type}" data-value="${x[0]}" onclick="toggle(this)"><div class="tick">✓</div>${visual}<div class="choicebody"><strong>${title}</strong><small>${sub}</small></div></div>`}).join('')}
+function toggle(el){let t=el.dataset.type,v=el.dataset.value;let a=selected[t];if(a.includes(v)){selected[t]=a.filter(x=>x!==v);el.classList.remove('selected')}else{a.push(v);el.classList.add('selected')}updateProgress()}
+function toggleStyleImage(e,id,index){e.stopPropagation();if(!selected.styleImages[id])selected.styleImages[id]=[];let a=selected.styleImages[id];if(a.includes(index)){selected.styleImages[id]=a.filter(v=>v!==index);e.currentTarget.classList.remove('active');e.currentTarget.textContent='♡'}else{a.push(index);e.currentTarget.classList.add('active');e.currentTarget.textContent='♥'}updateProgress()}
+function openLightbox(src,caption){document.getElementById('lightboxImg').src=src;document.getElementById('lightboxCaption').textContent=caption;document.getElementById('lightbox').classList.add('open')}
+function closeLightbox(e){if(e.target.id==='lightbox'||e.currentTarget.tagName==='BUTTON')document.getElementById('lightbox').classList.remove('open')}
+function updateProgress(){let n=selected.styles.length+selected.palettes.length+selected.materials.length+Object.values(selected.styleImages).reduce((a,b)=>a+b.length,0);document.getElementById('progress').style.width=Math.min(100,n/8*100)+'%'}
+function renderRooms(){document.getElementById('rooms').innerHTML=data.rooms.map((r,i)=>`<div class="room"><h3>${r}</h3><label>الطابع المفضل للمساحة</label><select id="room${i}"><option value="">لسه مش محدد</option><option>مودرن هادي</option><option>فخم ومميز</option><option>عملي وبسيط</option><option>دافئ ومريح</option><option>مفتوح ومضيء</option></select><label>ملاحظات المساحة</label><input id="roomnote${i}" placeholder="تفصيلة أو احتياج مهم"></div>`).join('')}
+function collect(){return {brand:'EXCEPTION',createdAt:new Date().toLocaleString('ar-EG'),client:{name:val('client'),phone:val('phone'),project:val('project'),area:val('area')},preferences:{styles:selected.styles,palettes:selected.palettes,materials:selected.materials,styleImages:Object.fromEntries(Object.entries(selected.styleImages).map(([id,idx])=>[id,idx.map(i=>({index:i+1,image:photo(data.styles.find(x=>x.id===id).images[i])}))]))},rooms:data.rooms.map((name,i)=>({name,style:val('room'+i),notes:val('roomnote'+i)})),notes:val('notes'),references:val('refs')}}
+function val(id){return document.getElementById(id).value.trim()}
+function makeReport(){let d=collect();if(!d.client.name){document.getElementById('status').textContent='من فضلك اكتب اسم العميل قبل إنشاء التقرير.';document.getElementById('client').focus();return}document.getElementById('status').textContent='تم تجهيز التقرير. من نافذة الطباعة اختار Save as PDF للحفظ.';window.print()}
+function downloadData(){let d=collect(),blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='EXCEPTION-'+(d.client.name||'Client').replace(/[^\u0600-\u06FF\w-]/g,'_')+'.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('status').textContent='تم تنزيل نسخة البيانات JSON.'}
+function resetAll(){if(!confirm('متأكد إنك عايز تمسح كل الاختيارات؟'))return;document.querySelectorAll('input,textarea').forEach(x=>x.value='');document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);document.querySelectorAll('.choice.selected').forEach(x=>x.classList.remove('selected'));selected.styles=[];selected.palettes=[];selected.materials=[];selected.styleImages={};document.querySelectorAll('.gallery .fav').forEach(b=>{b.classList.remove('active');b.textContent='♡'});updateProgress();document.getElementById('status').textContent='تم مسح الاختيارات.'}
+renderCards('styles',data.styles,'styles');renderCards('palettes',data.palettes,'palettes');renderCards('materials',data.materials,'materials');renderRooms();
+</script>
+</body></html>
